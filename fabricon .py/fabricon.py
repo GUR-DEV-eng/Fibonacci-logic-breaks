@@ -1,14 +1,24 @@
-num = int(input("Enter a number: "))
+# fibonacci.py
 
-original = num
-reverse = 0
+def fibonacci(n):
+    if n <= 0:
+        return []
+    elif n == 1:
+        return [0]
 
-while num > 0:
-    digit = num % 10
-    reverse = reverse * 10 + digit
-    num = num // 10
+    fib = [0, 1]
 
-if original == reverse:
-    print("Palindrome number")
-else:
-    print("Not a palindrome number")
+    for i in range(2, n):
+        fib.append(fib[i-1] + fib[i-2])
+
+    return fib
+
+
+def main():
+    n = int(input("Enter number of terms: "))
+    result = fibonacci(n)
+    print("Fibonacci Series:", result)
+
+
+if __name__ == "__main__":
+    main()
